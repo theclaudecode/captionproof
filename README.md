@@ -244,5 +244,6 @@ licence puts no limit on that.
 
 If the tool saves you a bad upload, there is a $15 supporter licence: priority on
 your issues and the platform presets kept current as the apps move their buttons.
-It buys no extra rights in the code, because MIT already gives you those. Details
-on the [landing page](https://theclaudecode.github.io/captionproof/).
+It buys no extra rights in the code, because MIT already gives you those. Ask in
+an [issue](https://github.com/theclaudecode/captionproof/issues/new?title=supporter%20licence)
+and a payment link comes back; the store front is not up yet.
