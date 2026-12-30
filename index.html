@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>captionproof - check the text in your video before you post</title>
+<meta name="description" content="captionproof reads the text burned into a video and reports the words that do not match your script, text outside the app safe area, text cut off at the frame edge, captions you cannot read, and captions that never change.">
+<style>
+  :root { --ink: #0d151d; --panel: #121c26; --line: #22303c; --text: #e6edf3; --dim: #9fb0bf; --accent: #b9f27f; --bad: #ff6b5e; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ink); color: var(--text); font: 16px/1.6 ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 56px 22px 90px; }
+  h1 { font-size: 40px; line-height: 1.15; letter-spacing: -0.5px; margin: 0 0 18px; }
+  h2 { font-size: 21px; margin: 52px 0 14px; }
+  p { color: var(--dim); margin: 0 0 14px; }
+  p.lead { font-size: 18px; color: #cdd9e3; }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  pre { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; overflow-x: auto; font-size: 13px; line-height: 1.5; color: #d7e2ec; }
+  pre .bad { color: var(--bad); }
+  .shot { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin: 10px 0 8px; }
+  .shot img { display: block; width: 100%; height: auto; }
+  .cap { font-size: 13px; color: #7f909f; margin: 0 0 26px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  td { border-top: 1px solid var(--line); padding: 10px 8px; vertical-align: top; }
+  td:first-child { width: 34%; color: var(--accent); font-family: ui-monospace, monospace; font-size: 13px; white-space: nowrap; }
+  td:last-child { color: var(--dim); }
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .card { border: 1px solid var(--line); border-radius: 12px; padding: 20px; background: var(--panel); }
+  .card h3 { margin: 0 0 4px; font-size: 17px; }
+  .price { font-size: 30px; margin: 6px 0 10px; }
+  .card ul { margin: 0; padding-left: 18px; color: var(--dim); font-size: 15px; }
+  .card li { margin: 4px 0; }
+  .cta { display: inline-block; margin-top: 14px; background: var(--accent); color: #0d151d; font-weight: 650; text-decoration: none; padding: 10px 16px; border-radius: 8px; }
+  .cta.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+  footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line); color: #7f909f; font-size: 14px; }
+  a { color: var(--accent); }
+  @media (max-width: 640px) { h1 { font-size: 30px; } .cards { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>Your render has captions.<br>Are they the words you wrote?</h1>
+
+  <p class="lead">captionproof finds the text burned into a finished video, reads it, and tells you what is wrong before you post: a caption that says something else, a word in the wrong case, text under the app's buttons, a line running off the frame, a caption you cannot read, a caption that never changes.</p>
+
+  <p>One command, one report, an exit code your CI can use. It needs <code>ffmpeg</code> and Python. No account, no upload, no model, no API key. The same file and the same rules give the same report.</p>
+
+  <div class="shot"><img src="edge.png" alt="A frame with the caption TODAY ONLY running off the right edge of the picture, inside a red box drawn by captionproof, with the TikTok safe area outlined in white"></div>
+  <p class="cap">The box is red because this line runs off the right edge. The white outline is the TikTok safe area from the preset: the line breaks both.</p>
+
+  <h2>What it says</h2>
+<pre>captionproof 0.1.0 · reel-broken.mp4
+spec /workspace/captionproof/examples/out/reel-broken.spec.json (preset tiktok)
+
+1080x1920 · 30.0 fps · 20.0s · h264 · aac 48 kHz mono
+
+10 failed · 0 warnings · 7 passed · 0 skipped
+
+FAIL  audio.peak                           true peak -0.4 dBFS is over the -1 limit and will clip
+FAIL  text.changes                         one caption stayed on screen for 2 different script lines: &quot;first line&quot;, &quot;second line&quot;
+      the text never changed; the screen kept reading &quot;first line&quot;
+FAIL  text.frame_edge        0:00.0-0:01.8 text is cut off at the right frame edge
+      box x 497-1078, y 799-868 in a 1080x1920 frame
+FAIL  text.safe_area         0:00.0-0:01.8 text runs 128 px past the right safe edge
+      safe area is x 65-950, y 192-1498; this text is x 497-1078, y 799-868
+FAIL  text.contrast          0:04.2-0:07.8 text sits at 1.9:1 against its background, under 4.5:1
+      at 0:04.5 the text tone and the picture behind it are too close
+
+... 7 more passed</pre>
+
+  <h2>What it catches</h2>
+  <table>
+    <tr><td>text.matches_script</td><td>the words on screen are not the words in your script: wrong words, wrong case (<code>Power</code> for <code>power</code>), or text an image model garbled</td></tr>
+    <tr><td>text.changes</td><td>one caption stayed up while the script moved on</td></tr>
+    <tr><td>text.safe_area</td><td>text sits where the app puts its buttons, caption or tabs</td></tr>
+    <tr><td>text.frame_edge</td><td>text is cut off at the frame edge</td></tr>
+    <tr><td>text.contrast</td><td>the text is too close in tone to the picture behind it, measured as a WCAG ratio on the worst patch of the line</td></tr>
+    <tr><td>video.black / freeze</td><td>a black gap, or a picture that stops moving while the sound keeps going</td></tr>
+    <tr><td>audio.loudness / peak</td><td>loudness outside the destination's target, or peaks that clip</td></tr>
+    <tr><td>file.duration / resolution</td><td>the wrong length or size for where it is going</td></tr>
+  </table>
+
+  <h2>Install</h2>
+<pre>git clone https://github.com/theclaudecode/captionproof
+cd captionproof
+python3 -m captionproof check your-video.mp4 --preset tiktok</pre>
+  <p>Write a small rules file first: the captions you meant, the safe area, the loudness target. Then it measures the render against what you said, not against an average.</p>
+
+  <h2>Two ways to pay</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Free</h3>
+      <div class="price">$0</div>
+      <ul>
+        <li>The whole tool, MIT licensed</li>
+        <li>Every check, every preset</li>
+        <li>GitHub Action and JSON report</li>
+        <li>Use it at work, fork it, no limits</li>
+      </ul>
+      <a class="cta ghost" href="https://github.com/theclaudecode/captionproof">Get the code</a>
+    </div>
+    <div class="card">
+      <h3>Supporter licence</h3>
+      <div class="price">$15</div>
+      <ul>
+        <li>Priority on your issues</li>
+        <li>Presets kept current as the apps move their buttons</li>
+        <li>A written note you can show your boss</li>
+        <li>One time, per person, all future versions</li>
+      </ul>
+      <a class="cta" href="https://theclaudecode.gumroad.com/l/captionproof">Buy on Gumroad</a>
+    </div>
+  </div>
+  <p style="margin-top:14px">The licence buys no extra rights in the code: MIT already gives you those. It pays for the presets being right, and it is the only thing on this page that costs money.</p>
+
+  <h2>What it does not do</h2>
+  <p>It cannot tell you whether the video is good, only whether it matches the rules you wrote. The text detector wants type that is roughly horizontal, well separated from its background, and on screen for about a second; curved, rotating or animated type is missed, and so is a caption shorter than half a second at the default sample rate. A busy background can produce a false block, so there is an <code>ignore</code> region for a logo. OCR reads printed-style text well and script faces badly: a warning means the read was close but not equal, so look at it yourself.</p>
+
+  <footer>
+    <a href="https://github.com/theclaudecode/captionproof">github.com/theclaudecode/captionproof</a> · MIT · built with ffmpeg and tesseract
+  </footer>
+</div>
+</body>
+</html>
