@@ -17,7 +17,7 @@ $ captionproof check reel.mp4 --spec reel.spec.json
 
 ```
 captionproof 0.1.0 · reel-broken.mp4
-spec /workspace/captionproof/examples/out/reel-broken.spec.json (preset tiktok)
+spec examples/out/reel-broken.spec.json (preset tiktok)
 
 1080x1920 · 30.0 fps · 20.0s · h264 · aac 48 kHz mono
 

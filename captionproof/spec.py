@@ -115,7 +115,7 @@ def load(path=None, preset=None):
     if path:
         with open(path, "r", encoding="utf-8") as handle:
             raw = json.load(handle)
-        source = os.path.abspath(path)
+        source = path
         if not isinstance(raw, dict):
             raise ValueError("spec must be a JSON object")
     unknown = sorted(set(raw) - TOP_LEVEL)

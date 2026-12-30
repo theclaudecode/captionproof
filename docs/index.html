@@ -15,7 +15,7 @@
   p { color: var(--dim); margin: 0 0 14px; }
   p.lead { font-size: 18px; color: #cdd9e3; }
   code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-  pre { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; overflow-x: auto; font-size: 13px; line-height: 1.5; color: #d7e2ec; }
+  pre { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; font-size: 12.5px; line-height: 1.55; color: #d7e2ec; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
   pre .bad { color: var(--bad); }
   .shot { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin: 10px 0 8px; }
   .shot img { display: block; width: 100%; height: auto; }
@@ -34,7 +34,7 @@
   .cta.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
   footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line); color: #7f909f; font-size: 14px; }
   a { color: var(--accent); }
-  @media (max-width: 640px) { h1 { font-size: 30px; } .cards { grid-template-columns: 1fr; } }
+  @media (max-width: 640px) { h1 { font-size: 30px; } .cards { grid-template-columns: 1fr; } pre { font-size: 10.5px; } }
 </style>
 </head>
 <body>
@@ -51,7 +51,7 @@
 
   <h2>What it says</h2>
 <pre>captionproof 0.1.0 · reel-broken.mp4
-spec /workspace/captionproof/examples/out/reel-broken.spec.json (preset tiktok)
+spec examples/out/reel-broken.spec.json (preset tiktok)
 
 1080x1920 · 30.0 fps · 20.0s · h264 · aac 48 kHz mono
 
