@@ -100,9 +100,17 @@ def _threshold(edge_frame: bytes, limit: int = EDGE_THRESHOLD) -> bytearray:
 
 
 def _static_mask(stack, index: int, window: int = 3) -> bytearray:
-    """AND the edge maps of ``window`` consecutive samples around ``index``."""
+    """Keep only edges present in every sample of a short window around now.
+
+    Text holds still while the picture moves, so ANDing consecutive edge maps
+    throws motion away and leaves fixed structure. Three samples is the smallest
+    window that also rejects slow camera moves on detailed footage (foliage,
+    gravel, bark), which is what makes a false text block: the price is that a
+    caption has to be on screen for about a second and a half at the default
+    sample rate, or use --fps 4.
+    """
     n = stack.width * stack.height
-    half = window // 2
+    half = max(1, window // 2)
     lo = max(0, index - half)
     hi = min(len(stack), index + half + 1)
     if hi - lo < 2:
@@ -179,6 +187,32 @@ def _glyph_shaped(comp, width: int, height: int) -> bool:
     return count >= 6
 
 
+def _looks_like_a_line(comps, box, width, height):
+    """Reject things that are shaped like a line of type but are not.
+
+    Foliage, gravel and tree bark all produce runs of small high-contrast blobs
+    that survive the static mask. Type has three properties those do not: a run
+    of glyphs (usually three or more), glyphs of one size, and a shared baseline.
+    """
+    if len(comps) < 3:
+        wide = box.width >= 0.25 * width and box.height >= 0.02 * height
+        if not (len(comps) == 2 and wide):
+            return False
+    heights = sorted(c[3] - c[1] + 1 for c in comps)
+    median = heights[len(heights) // 2]
+    if median < 5:
+        return False
+    similar = sum(1 for h in heights if 0.55 * median <= h <= 1.8 * median)
+    if similar / float(len(heights)) < 0.7:
+        return False
+    centres = sorted((c[1] + c[3]) / 2.0 for c in comps)
+    centre = centres[len(centres) // 2]
+    aligned = sum(1 for value in centres if abs(value - centre) <= 0.4 * median)
+    if aligned / float(len(centres)) < 0.7:
+        return False
+    return True
+
+
 def _group_lines(comps, width: int, height: int) -> List[Line]:
     """Group glyph components into lines that share a vertical band."""
     lines = []  # each: dict with band y0,y1, comps list
@@ -222,10 +256,10 @@ def _group_lines(comps, width: int, height: int) -> List[Line]:
         if box.width > width * 0.95 and box.height > height * 0.5:
             continue
         ink = sum(c[4] for c in comps)
-        if len(comps) < 2 and box.width < 3 * box.height:
-            continue
         density = ink / float(max(1, box.area))
         if density < 0.015:
+            continue
+        if not _looks_like_a_line(comps, box, width, height):
             continue
         out.append(Line(box=box, glyphs=len(comps), ink=ink))
     out.sort(key=lambda line: (line.box.y0, line.box.x0))

@@ -115,7 +115,7 @@ python3 -m captionproof check your-video.mp4 --preset tiktok</pre>
   <p style="margin-top:14px">The licence buys no extra rights in the code: MIT already gives you those. It pays for the presets being right, and it is the only thing on this page that costs money.</p>
 
   <h2>What it does not do</h2>
-  <p>It cannot tell you whether the video is good, only whether it matches the rules you wrote. The text detector wants type that is roughly horizontal, well separated from its background, and on screen for about a second; curved, rotating or animated type is missed, and so is a caption shorter than half a second at the default sample rate. A busy background can produce a false block, so there is an <code>ignore</code> region for a logo. OCR reads printed-style text well and script faces badly: a warning means the read was close but not equal, so look at it yourself.</p>
+  <p>It cannot tell you whether the video is good, only whether it matches the rules you wrote. The text detector wants type that is roughly horizontal, well separated from its background, and on screen for about a second and a half; curved, rotating or animated type is missed. A busy background can produce a false block, so there is an <code>ignore</code> region for a logo. OCR reads printed-style text well and script faces badly: when tesseract is unsure the finding is a warning that says it could not read the line, not a failure that accuses the render. Run against a real clip with no text in it, it reports nothing.</p>
 
   <footer>
     <a href="https://github.com/theclaudecode/captionproof">github.com/theclaudecode/captionproof</a> · MIT · built with ffmpeg and tesseract

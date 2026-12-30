@@ -407,7 +407,7 @@ def check_captions(stack, tracks, spec, use_ocr=True):
                                   start=start, end=end))
             continue
         frame = _frame_in(stack, track, start, end)
-        read = _reading(stack, track, frame, cache)
+        read, confidence = _reading(stack, track, frame, cache)
         box = _original(track.box.as_tuple(), stack.scale)
         if not read:
             results.append(Result("text.matches_script", WARN,
@@ -418,11 +418,22 @@ def check_captions(stack, tracks, spec, use_ocr=True):
         loose, exact = similarity(expected, read)
         seen.setdefault(_normalise(read), []).append(expected)
         values = {"expected": expected, "read": read,
-                  "similarity": round(loose, 3), "case_similarity": round(exact, 3)}
+                  "similarity": round(loose, 3), "case_similarity": round(exact, 3),
+                  "ocr_confidence": round(confidence, 1)}
+        unsure = confidence < 55
         if loose >= 0.9 and exact >= 0.9:
             results.append(Result("text.matches_script", PASS,
                                   '"%s" reads as written' % expected,
                                   start=track.first, end=track.last, values=values))
+        elif unsure:
+            results.append(Result("text.matches_script", WARN,
+                                  'could not read this line reliably (confidence %.0f); '
+                                  'it may say "%s", the script says "%s"'
+                                  % (confidence, read, expected),
+                                  detail="check it by eye; OCR on busy pictures is the "
+                                         "weakest part of this check",
+                                  start=track.first, end=track.last,
+                                  boxes=[box], values=values))
         elif loose >= 0.9:
             results.append(Result("text.matches_script", FAIL,
                                   'screen reads "%s", the script says "%s" (the letters differ)'

@@ -23,7 +23,7 @@ def font():
     return None
 
 
-def render(target, captions, width=480, height=854, duration=3.0):
+def render(target, captions, width=480, height=854, duration=6.0):
     filters = []
     for caption in captions:
         filters.append(
@@ -53,16 +53,16 @@ class EndToEndTests(unittest.TestCase):
         cls.folder = tempfile.mkdtemp(prefix="captionproof-test-")
         cls.video = os.path.join(cls.folder, "reel.mp4")
         render(cls.video, [
-            dict(text="TODAY ONLY", start=0.2, end=1.4, x="w-text_w+20", y=300),
-            dict(text="Power", start=1.6, end=2.9, y=500),
+            dict(text="TODAY ONLY", start=0.2, end=2.6, x="w-text_w+20", y=300),
+            dict(text="Power", start=2.8, end=5.4, y=500),
         ])
         cls.spec = os.path.join(cls.folder, "spec.json")
         with open(cls.spec, "w", encoding="utf-8") as handle:
             json.dump({
                 "preset": "tiktok",
-                "expect": {"width": 480, "height": 854, "duration": [1, 10]},
-                "captions": [{"text": "TODAY ONLY", "start": 0.2, "end": 1.4},
-                             {"text": "power", "start": 1.6, "end": 2.9}],
+                "expect": {"width": 480, "height": 854, "duration": [1, 12]},
+                "captions": [{"text": "TODAY ONLY", "start": 0.2, "end": 2.6},
+                             {"text": "power", "start": 2.8, "end": 5.4}],
             }, handle)
 
     @classmethod
@@ -95,12 +95,12 @@ class EndToEndTests(unittest.TestCase):
 
     def test_a_clean_render_passes(self):
         clean = os.path.join(self.folder, "clean.mp4")
-        render(clean, [dict(text="hello there", start=0.2, end=2.8, y=400)])
+        render(clean, [dict(text="hello there", start=0.2, end=4.4, y=400)])
         clean_spec = os.path.join(self.folder, "clean.json")
         with open(clean_spec, "w", encoding="utf-8") as handle:
             json.dump({"preset": "tiktok",
-                       "expect": {"width": 480, "height": 854, "duration": [1, 10]},
-                       "captions": [{"text": "hello there", "start": 0.2, "end": 2.8}]},
+                       "expect": {"width": 480, "height": 854, "duration": [1, 12]},
+                       "captions": [{"text": "hello there", "start": 0.2, "end": 4.4}]},
                       handle)
         code, out, err = run_cli("check", clean, "--spec", clean_spec)
         self.assertEqual(code, 0, out + err)

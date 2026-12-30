@@ -190,6 +190,15 @@ jobs:
             out/annotated
 ```
 
+### Evidence beyond the demo
+
+The demo is synthetic, so the detector was also run against a real 10 second
+1280x720 clip (Big Buck Bunny, no text anywhere in it): 0 findings, no invented
+text blocks. The same clip with two captions burned in produced two blocks, the
+case bug in one of them, and a genuine 3.2:1 contrast problem where the white
+type crossed bright foliage. White text on a busy picture is where OCR struggles:
+that line came back as a warning rather than a false failure.
+
 ## How it works
 
 1. ffmpeg decodes the video twice in one pass: a downscaled luma stream and an
@@ -213,14 +222,17 @@ the same report.
 - It cannot tell you whether the video is good. It tells you whether it matches
   the rules you wrote.
 - The text detector is geometric. It wants text that is roughly horizontal, well
-  separated from its background, and on screen for about a second. Curved,
-  rotating, hand-drawn or animated type is missed, and so is a caption shorter
-  than half a second at the default sample rate. Raise `--fps` for fast cuts.
+  separated from its background, and on screen for about a second and a half at
+  the default sample rate, because three consecutive samples have to agree.
+  Curved, rotating, hand-drawn or animated type is missed. Use `--fps 4` for fast
+  cuts and short captions.
 - A busy background can produce a false text block. `text.ignore` excludes a logo
   or a fixed graphic.
-- OCR reads printed-style text. Script faces, very small text and decorative
-  fonts are read badly: a `WARN` means the read was close but not equal, so look
-  at it yourself before you trust it.
+- OCR reads printed-style text. Script faces, very small text, decorative fonts
+  and white text over a busy picture are read badly. When tesseract's own
+  confidence is under 55 the finding is a `WARN` that says it could not read the
+  line reliably, not a `FAIL` that accuses the render of a wrong word. A `WARN`
+  is your cue to look at it.
 - Contrast is a WCAG calculation on luma, not a calibrated measurement.
 - Developed and tested on Linux with ffmpeg 8.1 and tesseract 4.1. ffmpeg 5+ and
   Python 3.9+ should work; the tests run on every push.

@@ -132,7 +132,8 @@
         "expected": "power",
         "read": "Power",
         "similarity": 1.0,
-        "case_similarity": 0.8
+        "case_similarity": 0.8,
+        "ocr_confidence": 96.0
       }
     },
     {
@@ -183,7 +184,8 @@
         "expected": "second line",
         "read": "first line",
         "similarity": 0.571,
-        "case_similarity": 0.571
+        "case_similarity": 0.571,
+        "ocr_confidence": 96.0
       }
     },
     {
@@ -224,7 +226,8 @@
         "expected": "TODAY ONLY",
         "read": "TODAY ONL",
         "similarity": 0.947,
-        "case_similarity": 0.947
+        "case_similarity": 0.947,
+        "ocr_confidence": 90.0
       }
     },
     {
@@ -237,7 +240,8 @@
         "expected": "made for small shops",
         "read": "made for small shops",
         "similarity": 1.0,
-        "case_similarity": 1.0
+        "case_similarity": 1.0,
+        "ocr_confidence": 95.0
       }
     },
     {
@@ -250,7 +254,8 @@
         "expected": "two words",
         "read": "two words",
         "similarity": 1.0,
-        "case_similarity": 1.0
+        "case_similarity": 1.0,
+        "ocr_confidence": 96.0
       }
     },
     {
@@ -263,7 +268,8 @@
         "expected": "first line",
         "read": "first line",
         "similarity": 1.0,
-        "case_similarity": 1.0
+        "case_similarity": 1.0,
+        "ocr_confidence": 96.0
       }
     }
   ],
