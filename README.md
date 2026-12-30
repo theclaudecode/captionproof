@@ -2,6 +2,8 @@
 
 **Your render has captions. Are they the words you wrote?**
 
+[Landing page](https://captionproof.pages.dev/) · [Install](#install) · [What it catches](#what-it-catches)
+
 captionproof finds the text burned into a finished video, reads it, and tells you
 what is wrong before you post: a caption that says something else, a word in the
 wrong case, text under the app's buttons, a line running off the frame, a caption
@@ -246,4 +248,5 @@ If the tool saves you a bad upload, there is a $15 supporter licence: priority o
 your issues and the platform presets kept current as the apps move their buttons.
 It buys no extra rights in the code, because MIT already gives you those. Ask in
 an [issue](https://github.com/theclaudecode/captionproof/issues/new?title=supporter%20licence)
-and a payment link comes back; the store front is not up yet.
+and a payment link comes back; the store front is not up yet. More at
+[captionproof.pages.dev](https://captionproof.pages.dev/).
