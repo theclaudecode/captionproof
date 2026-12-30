@@ -1,0 +1,43 @@
+name: captionproof
+description: Check the text burned into a video against the script you wrote
+author: captionproof
+branding:
+  icon: type
+  color: purple
+inputs:
+  video:
+    description: Path to the video file to check
+    required: true
+  spec:
+    description: Path to the rules file (JSON)
+    required: false
+  preset:
+    description: Platform preset to use when there is no spec (tiktok, reels, shorts, youtube, square, any)
+    required: false
+    default: ""
+  report:
+    description: Where to write the JSON report
+    required: false
+    default: captionproof-report.json
+  fail-on:
+    description: Exit non-zero on "fail" or also on "warn"
+    required: false
+    default: fail
+  annotate:
+    description: Directory to write annotated frames into, if you want to look at the flagged text
+    required: false
+    default: ""
+runs:
+  using: composite
+  steps:
+    - name: Install captionproof
+      shell: bash
+      run: python3 -m pip install --quiet "$GITHUB_ACTION_PATH"
+    - name: Check the video
+      shell: bash
+      run: |
+        args=(check "${{ inputs.video }}" --report "${{ inputs.report }}" --fail-on "${{ inputs.fail-on }}")
+        if [ -n "${{ inputs.spec }}" ]; then args+=(--spec "${{ inputs.spec }}"); fi
+        if [ -n "${{ inputs.preset }}" ]; then args+=(--preset "${{ inputs.preset }}"); fi
+        if [ -n "${{ inputs.annotate }}" ]; then args+=(--annotate "${{ inputs.annotate }}"); fi
+        captionproof "${args[@]}"

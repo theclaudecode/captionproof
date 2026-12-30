@@ -1,0 +1,48 @@
+{
+  "name": "demo reel",
+  "preset": "tiktok",
+  "notes": "the ad as scripted; the render is measured against this",
+  "expect": {
+    "duration": [
+      8,
+      30
+    ],
+    "lufs": [
+      -16.0,
+      -12.0
+    ],
+    "true_peak_db": -1.0
+  },
+  "captions": [
+    {
+      "text": "TODAY ONLY",
+      "start": 0.2,
+      "end": 2.5
+    },
+    {
+      "text": "made for small shops",
+      "start": 4.2,
+      "end": 6.5
+    },
+    {
+      "text": "power",
+      "start": 8.4,
+      "end": 10.5
+    },
+    {
+      "text": "two words",
+      "start": 12.2,
+      "end": 14.5
+    },
+    {
+      "text": "first line",
+      "start": 16.2,
+      "end": 18.0
+    },
+    {
+      "text": "second line",
+      "start": 18.0,
+      "end": 19.8
+    }
+  ]
+}

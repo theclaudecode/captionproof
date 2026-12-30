@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "captionproof"
+version = "0.1.0"
+description = "Check that the text burned into a video is the text you meant"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "PolyForm Noncommercial 1.0.0"}
+authors = [{name = "Krishna Deshmukh"}]
+keywords = ["video", "captions", "qc", "ffmpeg", "ocr", "ci"]
+classifiers = [
+  "Environment :: Console",
+  "Programming Language :: Python :: 3",
+  "Topic :: Multimedia :: Video",
+]
+
+[project.scripts]
+captionproof = "captionproof.cli:main"
+
+[project.urls]
+Homepage = "https://theclaudecode.github.io/captionproof/"
+
+[tool.setuptools]
+packages = ["captionproof"]

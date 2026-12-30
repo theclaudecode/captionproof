@@ -1,0 +1,25 @@
+captionproof 0.1.0 · reel-clean.mp4
+spec /workspace/captionproof/examples/out/reel-clean.spec.json (preset tiktok)
+
+1080x1920 · 30.0 fps · 20.0s · h264 · aac 48 kHz mono
+
+0 failed · 0 warnings · 16 passed · 0 skipped
+
+pass  audio.loudness                       -14.0 LUFS, inside -16 to -12 LUFS
+pass  audio.peak                           -5.3 dBFS true peak, under the -1 limit
+pass  file.duration                        20.0s, inside 8-30s
+pass  file.resolution                      1080x1920 as specified
+pass  text.changes                         captions change with the script
+pass  text.contrast                        5 text block(s) at 13.2:1 or better
+pass  text.frame_edge                      no text within 24 px of a frame edge
+pass  text.matches_script    0:00.0-0:01.8 "TODAY ONLY" reads as written
+pass  text.safe_area                       5 text block(s) inside the safe area
+pass  video.black                          no black frames
+pass  video.freeze                         picture keeps moving
+pass  text.matches_script    0:04.2-0:05.8 "made for small shops" reads as written
+pass  text.matches_script    0:08.8-0:09.8 "power" reads as written
+pass  text.matches_script    0:12.2-0:13.8 "two words" reads as written
+pass  text.matches_script    0:16.2-0:19.8 "first line" reads as written
+pass  text.matches_script    0:16.2-0:19.8 "second line" reads as written
+
+verdict PASS

@@ -1,0 +1,332 @@
+{
+  "tool": "captionproof",
+  "version": "0.1.0",
+  "file": "/workspace/captionproof/examples/out/reel-broken.mp4",
+  "spec": {
+    "path": "/workspace/captionproof/examples/out/reel-broken.spec.json",
+    "preset": "tiktok",
+    "name": "demo reel",
+    "unknown_keys": []
+  },
+  "facts": {
+    "width": 1080,
+    "height": 1920,
+    "duration": 20.0,
+    "fps": 30.0,
+    "video_codec": "h264",
+    "pix_fmt": "yuv420p",
+    "has_audio": true,
+    "audio_codec": "aac",
+    "audio_channels": 1,
+    "audio_rate": 48000,
+    "size_bytes": 2139009
+  },
+  "counts": {
+    "pass": 7,
+    "warn": 0,
+    "fail": 10,
+    "skip": 0
+  },
+  "verdict": "fail",
+  "checks": [
+    {
+      "id": "audio.peak",
+      "status": "fail",
+      "message": "true peak -0.4 dBFS is over the -1 limit and will clip",
+      "values": {
+        "true_peak_db": -0.4
+      }
+    },
+    {
+      "id": "text.changes",
+      "status": "fail",
+      "message": "one caption stayed on screen for 2 different script lines: \"first line\", \"second line\"",
+      "detail": "the text never changed; the screen kept reading \"first line\""
+    },
+    {
+      "id": "text.frame_edge",
+      "status": "fail",
+      "message": "text is cut off at the right frame edge",
+      "detail": "box x 497-1078, y 799-868 in a 1080x1920 frame",
+      "start": 0.0,
+      "end": 1.75,
+      "boxes": [
+        [
+          497,
+          799,
+          1078,
+          868
+        ]
+      ],
+      "values": {
+        "side": "right",
+        "pixels": 2
+      }
+    },
+    {
+      "id": "text.safe_area",
+      "status": "fail",
+      "message": "text runs 128 px past the right safe edge",
+      "detail": "safe area is x 65-950, y 192-1498; this text is x 497-1078, y 799-868",
+      "start": 0.0,
+      "end": 1.75,
+      "boxes": [
+        [
+          497,
+          799,
+          1078,
+          868
+        ]
+      ],
+      "values": {
+        "side": "right",
+        "pixels": 128
+      }
+    },
+    {
+      "id": "text.contrast",
+      "status": "fail",
+      "message": "text sits at 1.9:1 against its background, under 4.5:1",
+      "detail": "at 0:04.5 the text tone and the picture behind it are too close",
+      "start": 4.25,
+      "end": 7.75,
+      "boxes": [
+        [
+          158,
+          1400,
+          925,
+          1465
+        ]
+      ],
+      "values": {
+        "ratio": 1.92,
+        "min": 4.5
+      }
+    },
+    {
+      "id": "video.freeze",
+      "status": "fail",
+      "message": "picture frozen for 2.00s from 0:06.5",
+      "start": 6.5,
+      "end": 8.5,
+      "values": {
+        "duration": 2.0
+      }
+    },
+    {
+      "id": "text.matches_script",
+      "status": "fail",
+      "message": "screen reads \"Power\", the script says \"power\" (the letters differ)",
+      "detail": "same words, different characters: case or a glyph substitution changed the text",
+      "start": 8.75,
+      "end": 9.75,
+      "boxes": [
+        [
+          378,
+          880,
+          709,
+          952
+        ]
+      ],
+      "values": {
+        "expected": "power",
+        "read": "Power",
+        "similarity": 1.0,
+        "case_similarity": 0.8
+      }
+    },
+    {
+      "id": "text.safe_area",
+      "status": "fail",
+      "message": "text runs 266 px past the bottom safe edge",
+      "detail": "safe area is x 65-950, y 192-1498; this text is x 306-772, y 1701-1764",
+      "start": 12.25,
+      "end": 13.75,
+      "boxes": [
+        [
+          306,
+          1701,
+          772,
+          1764
+        ]
+      ],
+      "values": {
+        "side": "bottom",
+        "pixels": 266
+      }
+    },
+    {
+      "id": "video.black",
+      "status": "fail",
+      "message": "0.53s of black from 0:15.0 to 0:15.5",
+      "start": 15.0,
+      "end": 15.533,
+      "values": {
+        "duration": 0.533333
+      }
+    },
+    {
+      "id": "text.matches_script",
+      "status": "fail",
+      "message": "screen reads \"first line\", the script says \"second line\"",
+      "start": 16.25,
+      "end": 19.75,
+      "boxes": [
+        [
+          351,
+          999,
+          727,
+          1064
+        ]
+      ],
+      "values": {
+        "expected": "second line",
+        "read": "first line",
+        "similarity": 0.571,
+        "case_similarity": 0.571
+      }
+    },
+    {
+      "id": "audio.loudness",
+      "status": "pass",
+      "message": "-14.9 LUFS, inside -16 to -12 LUFS",
+      "values": {
+        "lufs": -14.9,
+        "lra": 6.4
+      }
+    },
+    {
+      "id": "file.duration",
+      "status": "pass",
+      "message": "20.0s, inside 8-30s",
+      "values": {
+        "duration": 20.0,
+        "min": 8.0,
+        "max": 30.0
+      }
+    },
+    {
+      "id": "file.resolution",
+      "status": "pass",
+      "message": "1080x1920 as specified",
+      "values": {
+        "width": 1080,
+        "height": 1920
+      }
+    },
+    {
+      "id": "text.matches_script",
+      "status": "pass",
+      "message": "\"TODAY ONLY\" reads as written",
+      "start": 0.0,
+      "end": 1.75,
+      "values": {
+        "expected": "TODAY ONLY",
+        "read": "TODAY ONL",
+        "similarity": 0.947,
+        "case_similarity": 0.947
+      }
+    },
+    {
+      "id": "text.matches_script",
+      "status": "pass",
+      "message": "\"made for small shops\" reads as written",
+      "start": 4.25,
+      "end": 7.75,
+      "values": {
+        "expected": "made for small shops",
+        "read": "made for small shops",
+        "similarity": 1.0,
+        "case_similarity": 1.0
+      }
+    },
+    {
+      "id": "text.matches_script",
+      "status": "pass",
+      "message": "\"two words\" reads as written",
+      "start": 12.25,
+      "end": 13.75,
+      "values": {
+        "expected": "two words",
+        "read": "two words",
+        "similarity": 1.0,
+        "case_similarity": 1.0
+      }
+    },
+    {
+      "id": "text.matches_script",
+      "status": "pass",
+      "message": "\"first line\" reads as written",
+      "start": 16.25,
+      "end": 19.75,
+      "values": {
+        "expected": "first line",
+        "read": "first line",
+        "similarity": 1.0,
+        "case_similarity": 1.0
+      }
+    }
+  ],
+  "text_blocks": [
+    {
+      "start": 0.0,
+      "end": 1.75,
+      "box": [
+        497,
+        799,
+        1078,
+        868
+      ],
+      "samples": 4
+    },
+    {
+      "start": 4.25,
+      "end": 7.75,
+      "box": [
+        158,
+        1400,
+        925,
+        1465
+      ],
+      "samples": 7
+    },
+    {
+      "start": 8.75,
+      "end": 9.75,
+      "box": [
+        378,
+        880,
+        709,
+        952
+      ],
+      "samples": 2
+    },
+    {
+      "start": 12.25,
+      "end": 13.75,
+      "box": [
+        306,
+        1701,
+        772,
+        1764
+      ],
+      "samples": 3
+    },
+    {
+      "start": 16.25,
+      "end": 19.75,
+      "box": [
+        351,
+        999,
+        727,
+        1064
+      ],
+      "samples": 7
+    }
+  ],
+  "settings": {
+    "fps": 2.0,
+    "width": 480,
+    "ocr": true
+  }
+}

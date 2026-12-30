@@ -1,0 +1,32 @@
+captionproof 0.1.0 · reel-broken.mp4
+spec /workspace/captionproof/examples/out/reel-broken.spec.json (preset tiktok)
+
+1080x1920 · 30.0 fps · 20.0s · h264 · aac 48 kHz mono
+
+10 failed · 0 warnings · 7 passed · 0 skipped
+
+FAIL  audio.peak                           true peak -0.4 dBFS is over the -1 limit and will clip
+FAIL  text.changes                         one caption stayed on screen for 2 different script lines: "first line", "second line"
+      the text never changed; the screen kept reading "first line"
+FAIL  text.frame_edge        0:00.0-0:01.8 text is cut off at the right frame edge
+      box x 497-1078, y 799-868 in a 1080x1920 frame
+FAIL  text.safe_area         0:00.0-0:01.8 text runs 128 px past the right safe edge
+      safe area is x 65-950, y 192-1498; this text is x 497-1078, y 799-868
+FAIL  text.contrast          0:04.2-0:07.8 text sits at 1.9:1 against its background, under 4.5:1
+      at 0:04.5 the text tone and the picture behind it are too close
+FAIL  video.freeze           0:06.5-0:08.5 picture frozen for 2.00s from 0:06.5
+FAIL  text.matches_script    0:08.8-0:09.8 screen reads "Power", the script says "power" (the letters differ)
+      same words, different characters: case or a glyph substitution changed the text
+FAIL  text.safe_area         0:12.2-0:13.8 text runs 266 px past the bottom safe edge
+      safe area is x 65-950, y 192-1498; this text is x 306-772, y 1701-1764
+FAIL  video.black            0:15.0-0:15.5 0.53s of black from 0:15.0 to 0:15.5
+FAIL  text.matches_script    0:16.2-0:19.8 screen reads "first line", the script says "second line"
+pass  audio.loudness                       -14.9 LUFS, inside -16 to -12 LUFS
+pass  file.duration                        20.0s, inside 8-30s
+pass  file.resolution                      1080x1920 as specified
+pass  text.matches_script    0:00.0-0:01.8 "TODAY ONLY" reads as written
+pass  text.matches_script    0:04.2-0:07.8 "made for small shops" reads as written
+pass  text.matches_script    0:12.2-0:13.8 "two words" reads as written
+pass  text.matches_script    0:16.2-0:19.8 "first line" reads as written
+
+verdict FAIL
