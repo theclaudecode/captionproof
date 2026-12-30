@@ -106,6 +106,15 @@ class EndToEndTests(unittest.TestCase):
         self.assertEqual(code, 0, out + err)
         self.assertIn("verdict PASS", out)
 
+    def test_presets_and_doctor_do_not_crash(self):
+        code, out, err = run_cli("presets")
+        self.assertEqual(code, 0, err)
+        for name in ("tiktok", "reels", "shorts", "youtube", "square", "any"):
+            self.assertIn(name, out)
+        code, out, err = run_cli("doctor")
+        self.assertEqual(code, 0, err)
+        self.assertIn("ffmpeg", out)
+
     def test_missing_file_is_an_error_not_a_pass(self):
         code, out, err = run_cli("check", os.path.join(self.folder, "nope.mp4"))
         self.assertEqual(code, 2)

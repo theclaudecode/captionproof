@@ -122,10 +122,13 @@ def main(argv=None):
         if args.command == "presets":
             for name in sorted(specmod.PRESETS):
                 expect = specmod.PRESETS[name]["expect"]
-                print("%-8s %sx%s  %s-%ss  %s-%s LUFS" % (
-                    name, expect.get("width", "?"), expect.get("height", "?"),
-                    expect["duration"][0], expect["duration"][1],
-                    expect["lufs"][0], expect["lufs"][1]))
+                size = ("%sx%s" % (expect["width"], expect["height"])
+                        if expect.get("width") else "any size")
+                span = ("%s-%ss" % (expect["duration"][0], expect["duration"][1])
+                        if expect.get("duration") else "any length")
+                lufs = ("%s-%s LUFS" % (expect["lufs"][0], expect["lufs"][1])
+                        if expect.get("lufs") else "no loudness target")
+                print("%-8s %-12s %-14s %s" % (name, size, span, lufs))
             return EXIT_OK
         if args.command == "doctor":
             print("captionproof %s" % __version__)
@@ -135,7 +138,7 @@ def main(argv=None):
             print("%-11s %s" % ("tesseract", ocr.version() or _which("tesseract")))
             print("%-11s %s" % ("ocr", "on" if ocr.available() else "off (text cannot be read)"))
             return EXIT_OK
-    except (frames.ToolError, specmod.ValueError, ValueError, OSError) as error:
+    except (frames.ToolError, ValueError, OSError) as error:
         sys.stderr.write("captionproof: %s\n" % error)
         return EXIT_ERROR
     parser.print_help()
